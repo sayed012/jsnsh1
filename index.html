@@ -1,0 +1,141 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مطعم جنّش</title>
+
+  <!-- خط -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;800;900&display=swap" rel="stylesheet">
+
+  <!-- ستايل -->
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d4af37">
+
+</head>
+<body>
+
+  <!-- ===== شاشة ترحيب (اختياري) ===== -->
+  <section id="welcome" class="welcome-screen">
+    <img src="logo.png" alt="جنّش" class="logo" />
+    <h1>أهلًا بيك في <span class="brand">مطعم جنّش</span> 🍽️</h1>
+    <button id="start-btn" class="btn">ابدأ الطلب</button>
+  </section>
+
+  <!-- ===== التطبيق ===== -->
+  <main id="app" class="app" hidden>
+    <!-- توب بار -->
+    <header class="topbar">
+      <div class="brand-inline">
+        <img src="logo.png" alt="Gensh" class="mini-logo">
+        <span class="brand">جنّش</span>
+      </div>
+
+      <a href="#" id="open-cart" class="cart-link" aria-label="افتح السلة">
+        <span id="cart-count">0</span>
+        <span>السلة 🛒</span>
+      </a>
+    </header>
+
+    <!-- بحث -->
+    <div class="menu-search">
+      <input id="menu-search" type="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
+    </div>
+
+    <!-- المنيو -->
+    <section id="menu" class="menu">
+      <h2 class="section-title">قائمة الطعام</h2>
+      <p class="hint">اختار من الأركان اللي تحت وأضف للسلة</p>
+
+      <!-- هنا الـ JS هيبني الأركان والمنتجات -->
+      <div id="categories"></div>
+    </section>
+
+    <!-- السلة -->
+    <section id="cart-section" hidden>
+      <div class="cart-header">
+        <h2>سلة الطلب</h2>
+        <button id="back-to-menu" class="back-btn">← الرجوع للقائمة</button>
+      </div>
+
+      <ul id="cart-items" class="cart-list"></ul>
+
+      <div class="cart-total">
+        الإجمالي: <strong><span id="total">0</span> ج.م</strong>
+      </div>
+
+      <!-- بيانات العميل -->
+      <form id="order-form" class="checkout-form">
+        <h3>بيانات العميل</h3>
+
+        <input id="customer-name" type="text" placeholder="الاسم" required>
+        <input id="customer-phone" type="tel" placeholder="رقم التلفون" required>
+
+        <label class="select-wrap">
+          <span>طريقة الدفع</span>
+          <select id="payment-method">
+            <option>كاش</option>
+            <option>فودافون كاش</option>
+          </select>
+        </label>
+
+        <label class="select-wrap">
+          <span>طريقة الاستلام</span>
+          <select id="delivery-method">
+            <option>من المطعم</option>
+            <option>دليفري</option>
+          </select>
+        </label>
+
+        <div id="address-row" hidden>
+          <textarea id="customer-address" rows="3" placeholder="العنوان بالتفصيل (لو دليفري)"></textarea>
+        </div>
+
+        <button class="btn confirm" type="submit">تأكيد الطلب</button>
+        <p id="order-id" class="order-id"></p>
+      </form>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="site-footer">
+      <small>جميع الحقوق محفوظة — مطعم جنّش</small><br>
+      <a class="by" href="https://www.instagram.com/sayed_ramadan_1?igsh=MWZoeHd0bWEwcmxlOQ==" target="_blank" rel="noopener">
+        Sayed Ramadan
+      </a>
+    </footer>
+  </main>
+
+  <!-- سكربتاتك -->
+  <script src="app.js"></script>
+  <script>
+    // إظهار التطبيق بعد الضغط على ابدأ
+    const startBtn = document.getElementById('start-btn');
+    const welcome = document.getElementById('welcome');
+    const app = document.getElementById('app');
+    if (startBtn) {
+      startBtn.addEventListener('click', () => {
+        welcome.hidden = true;
+        app.hidden = false;
+        window.scrollTo(0,0);
+      });
+    } else {
+      // لو مش عايز شاشة ترحيب أصلاً
+      welcome?.setAttribute('hidden', true);
+      app.removeAttribute('hidden');
+    }
+  </script>
+<!-- زر السلة العايم -->
+<div class="fab-cart" id="fab-cart">
+  🛒 <span id="cart-count">0</span>
+</div>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js")
+      .then(() => console.log("Service Worker Registered"));
+  }
+</script>
+
+</body>
+</html>
